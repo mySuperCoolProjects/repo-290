@@ -1,0 +1,667 @@
+:root {
+  --scaleFactor: 0.75;
+  --containerMargin: 50px;
+  --boxWidth: calc(308px * var(--scaleFactor));
+  --boxHeight: calc(275px * var(--scaleFactor));
+  --boxDepth: calc(36px * var(--scaleFactor));
+  --boxBorder: calc(5px * var(--scaleFactor));
+}
+
+body {
+  margin: 0;
+  padding-bottom: 15em;
+}
+
+.container {
+  margin: 1em;
+  /*   height: calc(var(--boxHeight) + var(--containerMargin)); */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.case-container {
+  width: calc(var(--boxWidth) + var(--containerMargin));
+  height: var(--boxWHeight);
+  padding-bottom: calc(var(--boxHeight) + var(--containerMargin));
+  margin: 0;
+  overflow: visible;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  -webkit-filter: drop-shadow(10px 10px 7px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(10px 10px 7px rgba(0, 0, 0, 0.3));
+  /*   background-color: #404040; */
+  transition: all 1s ease-in-out;
+}
+.case-container .case {
+  position: relative;
+  top: 25px;
+  left: 25px;
+  /*   width: 100%; */
+  /*   height: 100%; */
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) rotateX(0deg) translateZ(calc(var(--boxDepth) / 2));
+  transition: all 3s ease-in-out;
+}
+.case-container:hover {
+  z-index: 20;
+}
+.case-container:hover .case {
+  transform: rotateY(160deg) rotateX(-20deg)
+    translateX(calc(var(--containerMargin) / 2));
+  /*   transform: rotateY( -95deg ) rotateX( 0deg );   */
+  cursor: grab;
+  transition: all 1s ease-in-out;
+}
+
+.case-container:active .case {
+  transform: rotateY(90deg) rotateX(0deg) translateZ(calc(var(--boxDepth) * -0.5));
+  /*   transform: rotateY( -95deg ) rotateX( 0deg );   */
+  cursor: grabbing;
+  z-index: 20;
+  transition: all 0.75s ease-in-out;
+}
+
+.case-container .case div {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 1);
+  background-size: calc(
+      calc(var(--boxWidth) + var(--boxBorder)) * 2 + var(--boxDepth)
+    )
+    var(--boxHeight);
+  backface-visibility: visible;
+  /*   background-image: url('https://i.imgur.com/oxJG9d8.png'); */
+}
+
+.case-container .case div.front {
+  width: var(--boxWidth);
+  height: var(--boxHeight);
+  background-position: var(--boxWidth) 0px;
+  border-top: solid var(--boxBorder) #000;
+  border-right: solid var(--boxBorder) #000;
+  border-bottom: solid var(--boxBorder) #000;
+  z-index: 10;
+  transform: rotateY(0deg) translateZ(calc(var(--boxDepth) / 2));
+}
+
+.case-container .case div.back {
+  width: var(--boxWidth);
+  height: var(--boxHeight);
+  background-position: 0px 0px;
+  border-top: solid var(--boxBorder) #000;
+  border-left: solid var(--boxBorder) #000;
+  border-bottom: solid var(--boxBorder) #000;
+  transform: rotateY(180deg) translateZ(calc(var(--boxDepth) / 2));
+}
+
+.case-container .case div.left {
+  width: var(--boxDepth);
+  height: var(--boxHeight);
+  background-position: calc(var(--boxWidth) + var(--boxDepth) + var(--boxBorder))
+    0px;
+  border-top: solid var(--boxBorder) #000;
+  border-bottom: solid var(--boxBorder) #000;
+  transform: rotateY(-90deg) translateZ(calc(var(--boxDepth) / 2));
+}
+
+.case-container .case div.right {
+  width: var(--boxDepth);
+  height: var(--boxHeight);
+  transform: rotateY(90deg)
+    translateZ(calc(var(--boxWidth) - calc(var(--boxBorder) * 3)));
+  background-image: none !important;
+  background-color: rgba(0, 0, 0, 1);
+}
+
+.case-container .case div.top {
+  width: var(--boxWidth);
+  height: var(--boxDepth);
+  transform: rotateX(90deg) translateZ(calc(var(--boxDepth) / 2));
+  background-image: none !important;
+  background-color: rgba(0, 0, 0, 1);
+}
+
+.case-container .case div.bottom {
+  width: calc(var(--boxWidth) + var(--boxBorder));
+  height: var(--boxDepth);
+  transform: rotateX(-90deg)
+    translateZ(calc(var(--boxHeight) - calc(var(--boxBorder) * 2)));
+  background-image: none !important;
+  background-color: rgba(0, 0, 0, 1);
+}
+
+/* Shelf Display */
+
+.container.shelf {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 1em 8.25em;
+}
+
+.shelf .case-container {
+  /*   position: relative; */
+  width: calc(var(--boxDepth) + var(--boxBorder));
+  height: var(--boxWHeight);
+  margin: 0;
+  padding-bottom: calc(var(--boxHeight) + var(--containerMargin));
+}
+.shelf .case-container .case {
+  position: relative;
+  top: 25px;
+  left: 0;
+  transform: rotateY(90deg) rotateX(0deg);
+  transition: all 0.5s ease-in-out;
+}
+.shelf .case-container:hover {
+  z-index: 20;
+}
+.shelf .case-container:hover .case {
+  transform: rotateY(90deg) rotateX(0deg) translateX(calc(var(--boxWidth) * -1));
+  /*   transform: rotateY( -95deg ) rotateX( 0deg );   */
+  cursor: grab;
+  transition: all 0.33s ease-in-out;
+}
+.shelf .case-container:active {
+  z-index: 20;
+}
+.shelf .case-container:active .case {
+  transform: rotateY(0deg) rotateX(0deg) translateX(calc(var(--boxWidth) * -0.5))
+    translateZ(calc(var(--boxWidth) * 1.2));
+  /*   transform: rotateY( -95deg ) rotateX( 0deg );   */
+  cursor: grabbing;
+  z-index: 20;
+  transition: all 0.5s ease;
+}
+header {
+  padding: 2em;
+  background: #fff;
+  box-shadow: inset 0 -35px 35px #aaa;
+  border-radius: 0 0 45% 45%;
+}
+header h1 {
+  font-family: 'Play', Sans-serif;
+  color: rgb(20, 50, 120);
+  font-size: 3em;
+  text-align: center;
+  margin-top: 0;
+}
+header h1 strong {
+  text-underline-position: under;
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -2.5px;
+}
+header h1 strong:nth-child(2) {
+  font-style: normal;
+  font-variant: small-caps;
+  font-size: 0.7em;
+  position: relative;
+  top: -4px;
+}
+header h1 em {
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+}
+article {
+  margin: 2em;
+}
+article h1 {
+  font-family: 'Play', Sans-serif;
+  color: rgb(20, 50, 120);
+  font-size: 3em;
+}
+article h1 em,
+article h2 em {
+  background-color: rgb(20, 50, 120);
+  color: #fff;
+  display: inline-block;
+  padding: 0.25em 0.5em 0.25em 0.25em;
+  border-radius: 0 40px 40px 0;
+}
+h2 {
+  font-family: 'Play', Sans-serif;
+  color: rgb(40, 40, 100);
+  font-size: 2.5em;
+}
+.btn {
+  cursor: pointer;
+}
+footer p {
+  font-family: 'Play', Sans-serif;
+  color: rgb(20, 50, 120);
+  font-size: 1em;
+  text-align: center;
+  margin: 5em;
+}
+footer a {
+  color: rgb(20, 50, 120);
+  text-decoration: none;
+  display: inline-block;
+  border-bottom: 1px dotted rgb(20, 50, 120);
+}
+footer a:hover {
+  color: rgb(20, 50, 120);
+  text-decoration: none;
+  display: inline-block;
+  border-bottom: 1px solid rgb(20, 50, 120);
+}
+@media screen and (max-width: 600px) {
+  .container.shelf {
+    margin: 1em;
+  }
+}
+
+.med .case.aw div {
+  background-image: url('https://i.imgur.com/v7XGjimg.png');
+}
+.med .case.aw2 div {
+  background-image: url('https://i.imgur.com/3ataqrRg.png');
+}
+.med .case.b1 div {
+  background-image: url('https://i.imgur.com/HDhI6KZg.png');
+}
+.med .case.b2 div {
+  background-image: url('https://i.imgur.com/Q1VNssRg.png');
+}
+.med .case.b3 div {
+  background-image: url('https://i.imgur.com/HPnb3jZg.png');
+}
+.med .case.bt div {
+  background-image: url('https://i.imgur.com/dqayl6hg.png');
+}
+.med .case.bm2r div {
+  background-image: url('https://i.imgur.com/1MoWHo8g.png');
+}
+.med .case.bm2b div {
+  background-image: url('https://i.imgur.com/ZcLF2LHg.png');
+}
+.med .case.ccr div {
+  background-image: url('https://i.imgur.com/71meAIgg.png');
+}
+.med .case.cv1 div {
+  background-image: url('https://i.imgur.com/XeAp0zEg.png');
+}
+.med .case.cv2 div {
+  background-image: url('https://i.imgur.com/9gErj0mg.png');
+}
+.med .case.cv3 div {
+  background-image: url('https://i.imgur.com/OIKdtVMg.png');
+}
+.med .case.dkc1 div {
+  background-image: url('https://i.imgur.com/Oc9C17pg.png');
+}
+.med .case.dkc2 div {
+  background-image: url('https://i.imgur.com/35cOlIvg.png');
+}
+.med .case.dkc3 div {
+  background-image: url('https://i.imgur.com/AYS2ubkg.png');
+}
+.med .case.dkkos div {
+  background-image: url('https://i.imgur.com/HJTyQcHg.png');
+}
+.med .case.fe6 div {
+  background-image: url('https://i.imgur.com/DyKAGk3g.png');
+}
+.med .case.fe7 div {
+  background-image: url('https://i.imgur.com/mA3YPeRg.png');
+}
+.med .case.fe8 div {
+  background-image: url('https://i.imgur.com/hm1dpDvg.png');
+}
+.med .case.ff12 div {
+  background-image: url('https://i.imgur.com/vkCXSrn.png');
+}
+.med .case.ff4 div {
+  background-image: url('https://i.imgur.com/Io11yBt.png');
+}
+.med .case.ff5 div {
+  background-image: url('https://i.imgur.com/OPjbRdh.png');
+}
+.med .case.ff6 div {
+  background-image: url('https://i.imgur.com/SHVifoa.png');
+}
+.med .case.gs1 div {
+  background-image: url('https://i.imgur.com/kalpuUPg.png');
+}
+.med .case.gs2 div {
+  background-image: url('https://i.imgur.com/jeFdtz7g.png');
+}
+.med .case.gs3 div {
+  background-image: url('https://i.imgur.com/5ZHl0X5g.png');
+}
+.med .case.mandl div {
+  background-image: url('https://i.imgur.com/xbkihMdg.png');
+}
+.med .case.mmz1 div {
+  background-image: url('https://i.imgur.com/cpiOFlCg.png');
+}
+.med .case.mmz2 div {
+  background-image: url('https://i.imgur.com/Q2DDw9Sg.png');
+}
+.med .case.mmz3 div {
+  background-image: url('https://i.imgur.com/AwmjOc1g.png');
+}
+.med .case.mmz4 div {
+  background-image: url('https://i.imgur.com/DMHtbfmg.png');
+}
+.med .case.mf div {
+  background-image: url('https://i.imgur.com/Aql8aSug.png');
+}
+.med .case.mzm div {
+  background-image: url('https://i.imgur.com/I8PL1WDg.png');
+}
+.med .case.m3 div {
+  background-image: url('https://i.imgur.com/Mmn7yyw.png');
+}
+.med .case.ot div {
+  background-image: url('https://i.imgur.com/8kdDtWog.png');
+}
+.med .case.pfr div {
+  background-image: url('https://i.imgur.com/m3VHtz9g.png');
+}
+.med .case.plg div {
+  background-image: url('https://i.imgur.com/kjXFbfEg.png');
+}
+.med .case.pr div {
+  background-image: url('https://i.imgur.com/kLevth9g.png');
+}
+.med .case.ps div {
+  background-image: url('https://i.imgur.com/KlvQ2Zbg.png');
+}
+.med .case.pe div {
+  background-image: url('https://i.imgur.com/IxT8AkIg.png');
+}
+.med .case.sa1 div {
+  background-image: url('https://i.imgur.com/OgfTFLEg.png');
+}
+.med .case.sa2 div {
+  background-image: url('https://i.imgur.com/98Ptj0Og.png');
+}
+.med .case.sa3 div {
+  background-image: url('https://i.imgur.com/M71jlO4g.png');
+}
+.med .case.sma1 div {
+  background-image: url('https://i.imgur.com/yLwByQQg.png');
+}
+.med .case.sma2 div {
+  background-image: url('https://i.imgur.com/r9mLamXg.png');
+}
+.med .case.sma3 div {
+  background-image: url('https://i.imgur.com/l7M1ockg.png');
+}
+.med .case.sma4 div {
+  background-image: url('https://i.imgur.com/SOZNNbJg.png');
+}
+.med .case.smbj div {
+  background-image: url('https://i.imgur.com/oEwgxSLg.png');
+}
+.med .case.tmnt div {
+  background-image: url('https://i.imgur.com/33QdaBzg.png');
+}
+.med .case.wl div {
+  background-image: url('https://i.imgur.com/HC8cWajg.png');
+}
+.med .case.ww div {
+  background-image: url('https://i.imgur.com/vQBopsvg.png');
+}
+.med .case.wwt div {
+  background-image: url('https://i.imgur.com/VR0jy9Fg.png');
+}
+.med .case.yggdra div {
+  background-image: url('https://i.imgur.com/oxJG9d8g.png');
+}
+.med .case.zeldamc div {
+  background-image: url('https://i.imgur.com/k1IUKYRg.png');
+}
+.med .case.zeldalp div {
+  background-image: url('https://i.imgur.com/uWqcE0lg.png');
+}
+.med .case.zeldaoas div {
+  background-image: url('https://i.imgur.com/QV66kghg.png');
+}
+.med .case.dd div {
+  background-image: url('https://i.imgur.com/D6HHSdAg.png');
+}
+.med .case.mksc div {
+  background-image: url('https://i.imgur.com/onEDV4Qg.png');
+}
+.med .case.hm1 div {
+  background-image: url('https://i.imgur.com/OmxVVFDg.png');
+}
+.med .case.hm2 div {
+  background-image: url('https://i.imgur.com/Z0pScZBg.png');
+}
+.med .case.mt div {
+  background-image: url('https://i.imgur.com/9eW7FiLg.png');
+}
+.med .case.mg div {
+  background-image: url('https://i.imgur.com/X28GpsVg.png');
+}
+.med .case.mvdk div {
+  background-image: url('https://i.imgur.com/2AIm56Rg.png');
+}
+.med .case.fzmv div {
+  background-image: url('https://i.imgur.com/iLlUC7Rg.png');
+}
+.med .case.fzgp div {
+  background-image: url('https://i.imgur.com/HOsb5j2g.png');
+}
+.med .case.knidl div {
+  background-image: url('https://i.imgur.com/hYZPtJ4g.png');
+}
+.med .case.ktam div {
+  background-image: url('https://i.imgur.com/mDUsRheg.png');
+}
+.med .case.ffta div {
+  background-image: url('https://i.imgur.com/ZTMGr20g.png');
+}
+.med .case.to div {
+  background-image: url('https://i.imgur.com/FSLN0Ktg.png');
+}
+.med .case.awds div {
+  background-image: url('https://i.imgur.com/5Ub0aXyg.png');
+}
+
+.case.aw div {
+  background-image: url('https://i.imgur.com/v7XGjim.png');
+}
+.case.aw2 div {
+  background-image: url('https://i.imgur.com/3ataqrR.png');
+}
+.case.b1 div {
+  background-image: url('https://i.imgur.com/HDhI6KZ.png');
+}
+.case.b2 div {
+  background-image: url('https://i.imgur.com/Q1VNssR.png');
+}
+.case.b3 div {
+  background-image: url('https://i.imgur.com/HPnb3jZ.png');
+}
+.case.bt div {
+  background-image: url('https://i.imgur.com/dqayl6h.png');
+}
+.case.bm2r div {
+  background-image: url('https://i.imgur.com/1MoWHo8.png');
+}
+.case.bm2b div {
+  background-image: url('https://i.imgur.com/ZcLF2LH.png');
+}
+.case.ccr div {
+  background-image: url('https://i.imgur.com/71meAIg.png');
+}
+.case.cv1 div {
+  background-image: url('https://i.imgur.com/XeAp0zE.png');
+}
+.case.cv2 div {
+  background-image: url('https://i.imgur.com/9gErj0m.png');
+}
+.case.cv3 div {
+  background-image: url('https://i.imgur.com/OIKdtVM.png');
+}
+.case.dkc1 div {
+  background-image: url('https://i.imgur.com/Oc9C17p.png');
+}
+.case.dkc2 div {
+  background-image: url('https://i.imgur.com/35cOlIv.png');
+}
+.case.dkc3 div {
+  background-image: url('https://i.imgur.com/AYS2ubk.png');
+}
+.case.dkkos div {
+  background-image: url('https://i.imgur.com/HJTyQcH.png');
+}
+.case.fe6 div {
+  background-image: url('https://i.imgur.com/DyKAGk3.png');
+}
+.case.fe7 div {
+  background-image: url('https://i.imgur.com/mA3YPeR.png');
+}
+.case.fe8 div {
+  background-image: url('https://i.imgur.com/hm1dpDv.png');
+}
+.case.ff12 div {
+  background-image: url('https://i.imgur.com/vkCXSrn.png');
+}
+.case.ff4 div {
+  background-image: url('https://i.imgur.com/Io11yBt.png');
+}
+.case.ff5 div {
+  background-image: url('https://i.imgur.com/OPjbRdh.png');
+}
+.case.ff6 div {
+  background-image: url('https://i.imgur.com/SHVifoa.png');
+}
+.case.gs1 div {
+  background-image: url('https://i.imgur.com/kalpuUP.png');
+}
+.case.gs2 div {
+  background-image: url('https://i.imgur.com/jeFdtz7.png');
+}
+.case.gs3 div {
+  background-image: url('https://i.imgur.com/5ZHl0X5.png');
+}
+.case.mandl div {
+  background-image: url('https://i.imgur.com/xbkihMd.png');
+}
+.case.m3 div {
+  background-image: url('https://i.imgur.com/Mmn7yyw.png');
+}
+.case.mf div {
+  background-image: url('https://i.imgur.com/Aql8aSu.png');
+}
+.case.mzm div {
+  background-image: url('https://i.imgur.com/I8PL1WD.png');
+}
+.case.ot div {
+  background-image: url('https://i.imgur.com/8kdDtWo.png');
+}
+.case.pfr div {
+  background-image: url('https://i.imgur.com/m3VHtz9.png');
+}
+.case.plg div {
+  background-image: url('https://i.imgur.com/kjXFbfE.png');
+}
+.case.pr div {
+  background-image: url('https://i.imgur.com/kLevth9.png');
+}
+.case.ps div {
+  background-image: url('https://i.imgur.com/KlvQ2Zb.png');
+}
+.case.pe div {
+  background-image: url('https://i.imgur.com/IxT8AkI.png');
+}
+.case.sa1 div {
+  background-image: url('https://i.imgur.com/OgfTFLE.png');
+}
+.case.sa2 div {
+  background-image: url('https://i.imgur.com/98Ptj0O.png');
+}
+.case.sa3 div {
+  background-image: url('https://i.imgur.com/M71jlO4.png');
+}
+.case.sma1 div {
+  background-image: url('https://i.imgur.com/yLwByQQ.png');
+}
+.case.sma2 div {
+  background-image: url('https://i.imgur.com/r9mLamX.png');
+}
+.case.sma3 div {
+  background-image: url('https://i.imgur.com/l7M1ock.png');
+}
+.case.sma4 div {
+  background-image: url('https://i.imgur.com/SOZNNbJ.png');
+}
+.case.smbj div {
+  background-image: url('https://i.imgur.com/oEwgxSL.png');
+}
+.case.tmnt div {
+  background-image: url('https://i.imgur.com/33QdaBz.png');
+}
+.case.wl div {
+  background-image: url('https://i.imgur.com/HC8cWaj.png');
+}
+.case.ww div {
+  background-image: url('https://i.imgur.com/vQBopsv.png');
+}
+.case.wwt div {
+  background-image: url('https://i.imgur.com/VR0jy9F.png');
+}
+.case.yggdra div {
+  background-image: url('https://i.imgur.com/oxJG9d8.png');
+}
+.case.zeldamc div {
+  background-image: url('https://i.imgur.com/k1IUKYR.png');
+}
+.case.zeldalp div {
+  background-image: url('https://i.imgur.com/uWqcE0l.png');
+}
+.case.zeldaoas div {
+  background-image: url('https://i.imgur.com/QV66kgh.png');
+}
+.case.dd div {
+  background-image: url('https://i.imgur.com/D6HHSdA.png');
+}
+.case.mksc div {
+  background-image: url('https://i.imgur.com/onEDV4Q.png');
+}
+.case.hm1 div {
+  background-image: url('https://i.imgur.com/OmxVVFD.png');
+}
+.case.hm2 div {
+  background-image: url('https://i.imgur.com/Z0pScZB.png');
+}
+.case.mt div {
+  background-image: url('https://i.imgur.com/9eW7FiL.png');
+}
+.case.mg div {
+  background-image: url('https://i.imgur.com/X28GpsV.png');
+}
+.case.mvdk div {
+  background-image: url('https://i.imgur.com/2AIm56R.png');
+}
+.case.fzmv div {
+  background-image: url('https://i.imgur.com/iLlUC7R.png');
+}
+.case.fzgp div {
+  background-image: url('https://i.imgur.com/HOsb5j2.png');
+}
+.case.knidl div {
+  background-image: url('https://i.imgur.com/hYZPtJ4.png');
+}
+.case.ktam div {
+  background-image: url('https://i.imgur.com/mDUsRhe.png');
+}
+.case.ffta div {
+  background-image: url('https://i.imgur.com/ZTMGr20.png');
+}
+.case.to div {
+  background-image: url('https://i.imgur.com/FSLN0Kt.png');
+}
+
+.case.awds div {
+  background-image: url('https://i.imgur.com/5Ub0aXy.png');
+}
